@@ -1,0 +1,4 @@
+{
+  "traditionalHours": 1,
+  "basis": "Serie A: 0.25h para escribir la prueba en rojo, 0.25h para implementar la función y dejarla en verde, 0.5h de revisión y ajustes de PR."
+}
