@@ -1,0 +1,4 @@
+{
+  "traditionalHours": 2,
+  "basis": "Serie A: 0.5h para poner en rojo la prueba existente con el nuevo texto, 0.5h para cambiar el literal del servidor y dejarla en verde, 0.5h para republicar y validar el contrato, 0.5h de revisión y ajustes de PR."
+}
