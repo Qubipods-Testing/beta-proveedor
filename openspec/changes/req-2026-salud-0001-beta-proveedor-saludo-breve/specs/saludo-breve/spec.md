@@ -15,3 +15,8 @@ string `Hola, <nombre>`.
 #### Scenario: Nombre presente
 - **WHEN** se invoca `saludoBreve('Ana')`
 - **THEN** devuelve `'Hola, Ana'`
+
+#### Scenario: Formato exacto del saludo
+- **WHEN** se invoca `saludoBreve('Luz')`
+- **THEN** devuelve exactamente `'Hola, Luz'`, sin punto final ni espacios
+  adicionales
