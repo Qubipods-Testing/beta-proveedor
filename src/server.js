@@ -15,6 +15,12 @@ function handleSaludo(req, res, url) {
     return;
   }
 
+  if (url.searchParams.getAll('nombre').length > 1) {
+    res.writeHead(400, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(errorBody('NOMBRE_REPETIDO', 'Indica un solo nombre.')));
+    return;
+  }
+
   const nombre = (url.searchParams.get('nombre') ?? '').trim();
 
   if (nombre === '') {

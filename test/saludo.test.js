@@ -117,3 +117,11 @@ test(
     assert.equal(typeof body.mensaje, 'string');
   })
 );
+
+test('Rechaza nombres duplicados aunque uno esté vacío', withServer(async (baseUrl) => {
+  for (const query of ['nombre=Eva&nombre=Ana', 'nombre=&nombre=Ana']) {
+    const response = await fetch(baseUrl + '/saludo?' + query);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).codigo, 'NOMBRE_REPETIDO');
+  }
+}));
