@@ -110,6 +110,28 @@ the instruction names.
 - The platform opens the pull request onto the reviewed branch. In its description, list each requested change and
   how it was applied, or why it could not be applied.
 
+## Definición corta
+When the instruction has this heading, use its approved problem, outcome, scope
+and Given/When/Then as binding. Inspect the target repository for omitted technical
+details. In `design.md` write `## Supuestos y preguntas`. For every technical inference
+cite `path:line@commit` (or a line range) from the revision you inspected and explain
+what it supports. For each open question use a Markdown table with ID, category,
+status and the relevant boundary, contract or criterion. Ambiguous commitments stay
+open. Tag each question Scope, Contract, Acceptance or Technical (use the client's
+language in the artifact). Do not infer a new business requirement, publish a
+contract to fill a gap, or change the approved acceptance.
+
+Reference the responsible IDs in `proposal.md` and link to their scenarios in the
+delta. For each criterion assigned to this repository, write exactly one
+`#### Scenario: AC-00.01.1 — <title>` with equivalent behavior. Just below its
+heading write `<!-- dercas-ac originRef=<provided originRef> code=AC-00.01.1 role=owner -->`.
+Copy the given originRef and code verbatim. For integration work in another
+repository's criterion, add only pertinent support scenarios with the same
+originRef and code and `role=support`. Cite the shared or pinned contract that
+connects them. A support scenario never satisfies the responsible assignment.
+Keep historical scenarios and their existing marks intact when modifying a
+requirement, even if a visible criterion code is reused.
+
 ## Hard rules
 - Requirement format (SHALL, Scenario) stays in English.
 - Client-facing narrative follows the tenant's document language.
